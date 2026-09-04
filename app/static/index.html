@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DSS GEMARIKAN</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-tertiary-container": "#ffce9e",
+          "inverse-on-surface": "#e7f2ff",
+          "tertiary-fixed-dim": "#ffb86e",
+          "tertiary": "#673b00",
+          "on-surface-variant": "#414751",
+          "surface-variant": "#d6e4f4",
+          "on-secondary-fixed": "#002112",
+          "primary-fixed": "#d3e4ff",
+          "surface-container-high": "#dceafa",
+          "surface-container-highest": "#d6e4f4",
+          "surface-container-lowest": "#ffffff",
+          "error-container": "#ffdad6",
+          "surface-container-low": "#edf4ff",
+          "outline-variant": "#c1c7d2",
+          "primary-container": "#0b5fa5",
+          "tertiary-container": "#885000",
+          "on-background": "#0f1d28",
+          "secondary": "#006c47",
+          "surface-dim": "#cedbec",
+          "surface-container": "#e2efff",
+          "secondary-fixed-dim": "#6adca4",
+          "inverse-primary": "#a2c9ff",
+          "on-secondary-fixed-variant": "#005234",
+          "primary-fixed-dim": "#a2c9ff",
+          "on-tertiary-fixed": "#2c1600",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#84f6bc",
+          "surface": "#FFFFFF",
+          "on-surface": "#0f1d28",
+          "tertiary-fixed": "#ffdcbd",
+          "on-error": "#ffffff",
+          "inverse-surface": "#25323e",
+          "on-secondary-container": "#00714a",
+          "on-tertiary-fixed-variant": "#693c00",
+          "background": "#F2F6FA",
+          "primary": "#00477f",
+          "outline": "#727782",
+          "muted": "#5A6B7B",
+          "surface-tint": "#0e60a6",
+          "error": "#ba1a1a",
+          "on-primary": "#ffffff",
+          "secondary-fixed": "#87f8bf",
+          "on-error-container": "#93000a",
+          "danger": "#B3261E",
+          "on-tertiary": "#ffffff",
+          "on-primary-container": "#bfd9ff",
+          "on-primary-fixed-variant": "#004881",
+          "surface-bright": "#f7f9ff",
+          "on-primary-fixed": "#001c38"
+        },
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        spacing: { "xs": "8px", "xl": "32px", "lg": "24px", "xxl": "48px", "md": "16px", "sm": "12px", "base": "4px" },
+        fontFamily: { "display-lg": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Inter"], "label-sm": ["Inter"] },
+        fontSize: {
+          "display-lg": ["28px", { lineHeight: "36px", fontWeight: "600" }],
+          "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+          "headline-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+          "label-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+
+  /* --- Kartu pilihan (wizard). Dipakai seragam di semua langkah agar
+         tanda centang & border terpilih benar-benar muncul. --- */
+  .opt-card { transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+  .check-icon { opacity: 0; transition: opacity .15s ease; }
+  .opt-in:checked + .opt-card { border-color: #00477f; background-color: #edf4ff; box-shadow: 0 0 0 1px #00477f inset; }
+  .opt-in:checked + .opt-card .check-icon { opacity: 1; }
+  .opt-in:focus-visible + .opt-card { outline: 2px solid #00477f; outline-offset: 2px; }
+
+  /* --- Sidebar: statis di desktop, drawer geser di layar kecil --- */
+  #sidebar { transform: translateX(-100%); transition: transform .22s ease; }
+  #sidebar.open { transform: translateX(0); }
+  @media (min-width: 768px) { #sidebar { transform: none; } }
+
+  .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 24px; border-radius: 12px; color: #fff; font-weight: 600; z-index: 9999; animation: slideUp 0.3s ease; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .toast.ok { background: #006c47; }
+  .toast.err { background: #ba1a1a; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .meter { height: 8px; background: #d6e4f4; border-radius: 9999px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: #006c47; border-radius: 9999px; transition: width 0.5s ease; }
+  .prio-tinggi { background: #ffdad6; color: #93000a; }
+  .prio-sedang { background: #fff3e0; color: #e65100; }
+  .prio-rendah { background: #e8f5e9; color: #2e7d32; }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+    #shell-main { padding: 0 !important; }
+    #content-wrap { max-width: none !important; padding: 0 !important; }
+  }
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen" id="app"></body>
+<script src="/static/app.js"></script>
+</html>

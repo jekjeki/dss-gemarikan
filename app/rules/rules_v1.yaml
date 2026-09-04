@@ -1,0 +1,359 @@
+version: "1.2.0"
+
+# ---------------------------------------------------------------------------
+# TAHAP DIAGNOSIS
+# Seluruh komponen keputusan melewati lapis ini sebelum masuk decision engine.
+# Aturannya disimpan di sini (bukan di frontend) agar ikut berversi & dapat diaudit.
+#
+# method:
+#   derive_from_questions -> nilai diturunkan dari jawaban indikator lapangan
+#   declared              -> nilai dinyatakan langsung oleh pengguna (instrumen
+#                            derivasinya belum ditetapkan; lihat 'note')
+# ---------------------------------------------------------------------------
+diagnosis:
+  target_group:
+    label: "Segmentasi & profil konsumen"
+    method: declared
+    note: "Instrumen segmentasi menunggu penetapan bentuk consumer typology."
+  priority_barrier:
+    label: "Identifikasi hambatan 7-tier"
+    method: declared
+    note: "Instrumen identifikasi menunggu definisi variabel operasional per tier barrier."
+  supply_context:
+    label: "Derivasi pasokan"
+    method: derive_from_questions
+    rule_id: "DX-SUPPLY-v1"
+    questions:
+      - id: q1
+        text: "Apakah ikan mudah ditemukan di pasar/toko di wilayah sasaran?"
+      - id: q2
+        text: "Apakah tempat penjualan ikan mudah dijangkau masyarakat?"
+      - id: q3
+        text: "Apakah jenis ikan yang tersedia cukup beragam?"
+      - id: q4
+        text: "Apakah harga ikan saat ini terasa terjangkau bagi sasaran?"
+    scoring:
+      count_value: "yes"
+      thresholds:
+        - min_hits: 3
+          result: strong
+        - min_hits: 2
+          result: moderate
+        - min_hits: 0
+          result: weak
+  institutional_feasibility:
+    label: "Analisis kesiapan lembaga"
+    method: declared
+    note: "Instrumen penilaian kesiapan menunggu penetapan indikator sumber daya & dukungan stakeholder."
+
+monitoring:
+  - "Indikator keluaran: jangkauan, partisipasi, frekuensi kegiatan"
+  - "Perubahan perilaku: pre-test - post-test"
+  - "Monitoring berkelanjutan konsumsi ikan per wilayah"
+
+low_feasibility_channels:
+  - "Komunitas / Tatap muka"
+  - "Media tradisional"
+low_feasibility_partnerships:
+  - "Pemerintah daerah"
+  - "Komunitas / Influencer"
+  - "Tenaga kesehatan"
+
+target_groups:
+  - id: urban_young_adults
+    label: "Urban Young Adults"
+    simple: "Pekerja muda perkotaan"
+  - id: young_families
+    label: "Young Families (with Children)"
+    simple: "Keluarga muda dengan anak"
+  - id: lower_middle_income
+    label: "Lower-Middle Income Households"
+    simple: "Rumah tangga berpenghasilan rendah-menengah"
+  - id: pregnant_women
+    label: "Pregnant Women"
+    simple: "Ibu hamil"
+  - id: coastal_communities
+    label: "Coastal Communities"
+    simple: "Masyarakat pesisir"
+  - id: elderly
+    label: "Elderly"
+    simple: "Lansia"
+  - id: others
+    label: "Others"
+    simple: "Kelompok lainnya"
+
+barriers:
+  - id: awareness_knowledge
+    label: "Awareness & Knowledge"
+    simple: "Warga belum tahu / belum paham manfaat ikan"
+    desc: "Minim pengetahuan tentang gizi ikan dan manfaatnya bagi kesehatan."
+    intervention_logic: education
+    behavioural_objective: "Meningkatkan pengetahuan dan pemahaman manfaat ikan"
+    marcom_approach: "Edukasi gizi, konten informatif, sekolah, layanan kesehatan, komunitas"
+    default_priority: sedang
+  - id: availability_accessibility
+    label: "Availability & Accessibility"
+    simple: "Ikan sulit didapat di wilayah ini"
+    desc: "Pasokan, distribusi, atau akses pasar/retail terbatas."
+    intervention_logic: access
+    behavioural_objective: "Membuat ikan lebih tersedia dan mudah diperoleh"
+    marcom_approach: "Penguatan rantai pasok, cold chain, outlet ikan, kerja sama pasar/retail"
+    default_priority: tinggi
+  - id: affordability
+    label: "Affordability"
+    simple: "Harga ikan terasa mahal"
+    desc: "Daya beli rendah; harga ikan dianggap tidak terjangkau."
+    intervention_logic: price
+    behavioural_objective: "Membuat ikan lebih terjangkau dan memberi nilai ekonomi"
+    marcom_approach: "Promosi harga, bundling, pasar murah ikan, komunikasi nilai gizi & ekonomis"
+    default_priority: tinggi
+  - id: ability_prepare_cook
+    label: "Ability to Prepare & Cook"
+    simple: "Warga merasa ribet mengolah ikan"
+    desc: "Keterbatasan waktu/keterampilan memasak ikan; kendala bau amis dan duri."
+    intervention_logic: convenience
+    behavioural_objective: "Memudahkan persiapan dan konsumsi ikan"
+    marcom_approach: "Produk siap masak, demo masak, resep praktis, meal solution"
+    default_priority: sedang
+  - id: taste_preference
+    label: "Taste Preference"
+    simple: "Selera rasa ikan kurang cocok"
+    desc: "Preferensi rasa dan pengalaman kuliner ikan masih rendah."
+    intervention_logic: culinary
+    behavioural_objective: "Meningkatkan preferensi dan pengalaman rasa ikan"
+    marcom_approach: "Festival ikan, lomba masak, chef collaboration, inovasi olahan"
+    default_priority: sedang
+  - id: habit_experience
+    label: "Habit & Experience"
+    simple: "Belum terbiasa makan ikan"
+    desc: "Norma sosial/budaya belum menjadikan ikan menu harian."
+    intervention_logic: social
+    behavioural_objective: "Membentuk norma sosial dan budaya makan ikan"
+    marcom_approach: "Kampanye tokoh, role model keluarga, budaya lokal, kebiasaan makan bersama"
+    default_priority: rendah
+  - id: belief_perceived_benefit
+    label: "Belief & Perceived Benefit"
+    simple: "Ikan dianggap kurang relevan"
+    desc: "Persepsi manfaat ikan rendah; tidak terkait gaya hidup sasaran."
+    intervention_logic: lifestyle
+    behavioural_objective: "Membuat ikan relevan dengan gaya hidup sasaran"
+    marcom_approach: "Storytelling, aspirational content, komunitas hobi, healthy lifestyle campaign"
+    default_priority: rendah
+
+supply_contexts:
+  - id: strong
+    label: "Strong / Supportive"
+    simple: "Mendukung - ikan mudah didapat, harga stabil"
+  - id: moderate
+    label: "Moderate"
+    simple: "Cukup mendukung - kadang langka / harga fluktuatif"
+  - id: weak
+    label: "Weak / Limited"
+    simple: "Tidak mendukung - sulit didapat / harga tinggi"
+
+feasibilities:
+  - id: high
+    label: "High"
+    simple: "Mudah dijalankan - SDM & dukungan stakeholder siap"
+  - id: medium
+    label: "Medium"
+    simple: "Perlu penguatan - kapasitas parsial"
+  - id: low
+    label: "Low"
+    simple: "Sulit dijalankan - sumber daya & dukungan terbatas"
+
+budget_levels:
+  - id: high
+    label: "High"
+    simple: "Anggaran memadai"
+  - id: medium
+    label: "Medium"
+    simple: "Anggaran sedang"
+  - id: low
+    label: "Low"
+    simple: "Anggaran terbatas"
+
+interventions:
+  education:
+    label: "Education-Oriented Intervention (Edukasi)"
+    approach: "Edukasi gizi, konten informatif, sekolah, layanan kesehatan, komunitas"
+    key_messages:
+      - "Ikan = gizi lengkap untuk tumbuh kembang anak."
+      - "Konsumsi ikan rutin mendukung kesehatan ibu hamil dan lansia."
+      - "Kenali manfaat ikan: protein berkualitas, omega-3, zat besi."
+    benefits:
+      - "Meningkatkan pengetahuan gizi ikan"
+      - "Membangun persepsi positif sejak dini"
+    channels:
+      - "Sekolah / Institusi"
+      - "Komunitas / Tatap muka"
+      - "Digital"
+    activations:
+      - "Demo masak / Kelas gizi"
+      - "Konten edukatif"
+      - "Kampanye / Challenge"
+    partnerships:
+      - "Pemerintah daerah"
+      - "Institusi pendidikan"
+      - "Tenaga kesehatan"
+  access:
+    label: "Access / Distribution-Oriented Intervention (Akses & Distribusi)"
+    approach: "Penguatan rantai pasok, cold chain, outlet ikan, kerja sama pasar/retail"
+    key_messages:
+      - "Ikan segar kini lebih dekat: cek outlet ikan di pasar dan retail mitra."
+      - "Rantai dingin terjaga, mutu ikan terjamin."
+      - "Distribusi diperluas hingga wilayah terpencil."
+    benefits:
+      - "Memperluas ketersediaan ikan"
+      - "Menstabilkan pasokan wilayah"
+    channels:
+      - "Komunitas / Tatap muka"
+      - "Media tradisional"
+      - "Digital"
+    activations:
+      - "Event / Festival"
+      - "Program bundling / promosi"
+      - "Konten edukatif"
+    partnerships:
+      - "Pemerintah daerah"
+      - "Sektor swasta / Ritel"
+      - "Komunitas / Influencer"
+  price:
+    label: "Price / Value-Oriented Intervention (Harga & Nilai)"
+    approach: "Promosi harga, bundling, pasar murah ikan, komunikasi nilai gizi & ekonomis"
+    key_messages:
+      - "Ikan lokal terjangkau, gizi tetap juara."
+      - "Bandingkan nilai gizi per rupiah: ikan unggul."
+      - "Manfaatkan pasar murah dan promo bundling ikan."
+    benefits:
+      - "Menurunkan hambatan harga"
+      - "Meningkatkan persepsi nilai ekonomis ikan"
+    channels:
+      - "Digital"
+      - "Komunitas / Tatap muka"
+      - "Media tradisional"
+    activations:
+      - "Program bundling / promosi"
+      - "Kampanye / Challenge"
+      - "Event / Festival"
+    partnerships:
+      - "Sektor swasta / Ritel"
+      - "Pemerintah daerah"
+      - "Komunitas / Influencer"
+  convenience:
+    label: "Convenience-Oriented Intervention (Kemudahan Olah)"
+    approach: "Produk siap masak, demo masak, resep praktis, meal solution"
+    key_messages:
+      - "Olah ikan praktis: siap masak dalam 15 menit."
+      - "Bebas amis, minim duri dengan olahan yang tepat."
+      - "Meal solution ikan untuk keluarga sibuk."
+    benefits:
+      - "Menghemat waktu persiapan"
+      - "Mengurangi kendala bau amis dan duri"
+    channels:
+      - "Digital"
+      - "Komunitas / Tatap muka"
+      - "Sekolah / Institusi"
+    activations:
+      - "Demo masak / Kelas gizi"
+      - "Konten edukatif"
+      - "Program bundling / promosi"
+    partnerships:
+      - "Sektor swasta / Ritel"
+      - "Komunitas / Influencer"
+      - "Tenaga kesehatan"
+  culinary:
+    label: "Product Experience & Culinary-Oriented Intervention (Kuliner)"
+    approach: "Festival ikan, lomba masak, chef collaboration, inovasi olahan"
+    key_messages:
+      - "Rasakan sendiri: ikan enak, beragam, tidak membosankan."
+      - "Kreasi olahan ikan dari chef dan komunitas lokal."
+      - "Festival ikan: pengalaman rasa untuk seluruh keluarga."
+    benefits:
+      - "Meningkatkan preferensi rasa"
+      - "Memperluas pengalaman kuliner ikan"
+    channels:
+      - "Digital"
+      - "Komunitas / Tatap muka"
+      - "Media tradisional"
+    activations:
+      - "Event / Festival"
+      - "Kampanye / Challenge"
+      - "Konten edukatif"
+    partnerships:
+      - "Sektor swasta / Ritel"
+      - "Komunitas / Influencer"
+      - "Pemerintah daerah"
+  social:
+    label: "Social & Cultural-Oriented Intervention (Sosial Budaya)"
+    approach: "Kampanye tokoh, role model keluarga, budaya lokal, kebiasaan makan bersama"
+    key_messages:
+      - "Keluarga Indonesia makan ikan bersama setiap hari."
+      - "Tokoh dan teladan lokal memilih ikan untuk keluarganya."
+      - "Makan ikan bagian dari budaya sehat kita."
+    benefits:
+      - "Membentuk norma sosial makan ikan"
+      - "Menguatkan kebiasaan keluarga"
+    channels:
+      - "Komunitas / Tatap muka"
+      - "Media tradisional"
+      - "Digital"
+    activations:
+      - "Kampanye / Challenge"
+      - "Event / Festival"
+      - "Konten edukatif"
+    partnerships:
+      - "Pemerintah daerah"
+      - "Komunitas / Influencer"
+      - "Institusi pendidikan"
+  lifestyle:
+    label: "Lifestyle / Relevance-Oriented Intervention (Gaya Hidup)"
+    approach: "Storytelling, aspirational content, komunitas hobi, healthy lifestyle campaign"
+    key_messages:
+      - "Ikan cocok dengan gaya hidup aktifmu."
+      - "Protein pintar untuk generasi produktif."
+      - "Sehat itu simpel: mulai dengan ikan."
+    benefits:
+      - "Meningkatkan relevansi ikan bagi sasaran"
+      - "Membangun citra modern dan sehat"
+    channels:
+      - "Digital"
+      - "Komunitas / Tatap muka"
+      - "Sekolah / Institusi"
+    activations:
+      - "Konten edukatif"
+      - "Kampanye / Challenge"
+      - "Event / Festival"
+    partnerships:
+      - "Komunitas / Influencer"
+      - "Sektor swasta / Ritel"
+      - "Institusi pendidikan"
+
+explicit_rules:
+  - id: R-001
+    when:
+      target_group: urban_young_adults
+      priority_barrier: affordability
+      supply_context: strong
+      institutional_feasibility: high
+    then:
+      intervention: price
+      note: "Rule 1 slide: urban young adults + affordability + supply strong + feasibility high => price-oriented intervention."
+  - id: R-002
+    when:
+      target_group: young_families
+      priority_barrier: awareness_knowledge
+      supply_context: [strong, moderate]
+      institutional_feasibility: high
+    then:
+      intervention: education
+      note: "Rule 2 slide: young families + limited knowledge + supply adequate => education-oriented intervention."
+  - id: R-003
+    when:
+      target_group: lower_middle_income
+      priority_barrier: affordability
+      supply_context: weak
+      institutional_feasibility: [medium, high]
+    then:
+      intervention: access
+      note: "Rule 3 slide: lower-income households + affordability + supply weak => supply/access intervention first."

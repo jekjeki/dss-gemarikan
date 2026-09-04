@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="claude-code" version="24.7.17" type="device">
+  <diagram id="bpmn-gemarikan-e2e" name="Proses Bisnis End-to-End">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ================= POOL & LANE ================= -->
+        <mxCell id="pool" value="Proses Bisnis End-to-End — DSS GEMARIKAN" style="swimlane;html=1;horizontal=1;startSize=30;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontalStack=1;fontSize=16;fontStyle=1;fillColor=#eeeeee;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1200" height="2500" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane1" value="Pengguna Sistem&lt;br&gt;(Operator / Analis)" style="swimlane;html=1;horizontal=1;startSize=40;fontSize=13;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#f8fbff;" vertex="1" parent="pool">
+          <mxGeometry x="0" y="30" width="300" height="2470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" value="DSS GEMARIKAN&lt;br&gt;(Sistem)" style="swimlane;html=1;horizontal=1;startSize=40;fontSize=13;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#f8fff8;" vertex="1" parent="pool">
+          <mxGeometry x="300" y="30" width="320" height="2470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" value="Pelaksana Program&lt;br&gt;(Tim Lapangan)" style="swimlane;html=1;horizontal=1;startSize=40;fontSize=13;fontStyle=1;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#fffaf3;" vertex="1" parent="pool">
+          <mxGeometry x="620" y="30" width="280" height="2470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" value="Admin / Pengelola Rules&lt;br&gt;(Knowledge Base)" style="swimlane;html=1;horizontal=1;startSize=40;fontSize=13;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;swimlaneFillColor=#faf7fc;" vertex="1" parent="pool">
+          <mxGeometry x="900" y="30" width="300" height="2470" as="geometry" />
+        </mxCell>
+
+        <!-- ================= LANE 1 : PENGGUNA ================= -->
+        <mxCell id="u_start" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;fontSize=11;" vertex="1" parent="lane1">
+          <mxGeometry x="130" y="70" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="u_login" value="1. Login &amp;amp; Autentikasi Role&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;role menentukan hak akses menu&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="lane1">
+          <mxGeometry x="70" y="140" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="u_wizard" value="2. Isi Wizard Diagnosis (5 Langkah)&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;sasaran → hambatan 7-tier → 4 pertanyaan pasokan → kesiapan &amp;amp; anggaran → review &amp;amp; submit&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="lane1">
+          <mxGeometry x="55" y="240" width="190" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="u_review" value="6. Review Hasil Rekomendasi" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="lane1">
+          <mxGeometry x="65" y="1180" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="u_gw2" value="Rekomendasi dipakai?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="lane1">
+          <mxGeometry x="110" y="1280" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="u_export" value="7. Ekspor Rekomendasi&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;cetak / unduh JSON — aksi tercatat di audit log&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="lane1">
+          <mxGeometry x="65" y="1390" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="u_feedback" value="10. Input Feedback Efektivitas&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;skor 1-5 + catatan hasil lapangan&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="lane1">
+          <mxGeometry x="55" y="1790" width="190" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ================= LANE 2 : DSS ================= -->
+        <mxCell id="d_validasi" value="3. Validasi Input" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="lane2">
+          <mxGeometry x="80" y="360" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d_gw1" value="Input valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="lane2">
+          <mxGeometry x="120" y="460" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d_diagnosis" value="4. Diagnosis&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;klasifikasi hambatan 7-tier + derivasi kategori pasokan otomatis (weak / moderate / strong)&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="lane2">
+          <mxGeometry x="60" y="565" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="d_engine" value="5a. Decision Engine&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;backbone mapping → explicit rule → supply override → feasibility &amp;amp; budget adjustment → confidence scoring&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=2;fontSize=11;" vertex="1" parent="lane2">
+          <mxGeometry x="60" y="685" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d_select" value="5b. Intervention Selection" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="lane2">
+          <mxGeometry x="70" y="830" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="d_output" value="5c. Susun Output 6 Aspek MarCom&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;message strategy · channel · activation · partnership · priority level · monitoring&lt;br&gt;+ confidence score + reasoning trace&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;strokeWidth=2;fontSize=11;" vertex="1" parent="lane2">
+          <mxGeometry x="55" y="925" width="210" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="d_save" value="5d. Simpan Rekomendasi &amp;amp;&lt;br&gt;Catat Audit Log" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="lane2">
+          <mxGeometry x="65" y="1070" width="190" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ds_db" value="DB Rekomendasi&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;riwayat + snapshot input&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="lane2">
+          <mxGeometry x="30" y="1180" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ds_audit" value="Audit Log" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" vertex="1" parent="lane2">
+          <mxGeometry x="175" y="1180" width="110" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="d_learn" value="11. Simpan LearningEntry &amp;amp;&lt;br&gt;Agregasi Rata-rata Efektivitas" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="lane2">
+          <mxGeometry x="60" y="1910" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ================= LANE 3 : PELAKSANA ================= -->
+        <mxCell id="p_exec" value="8. Eksekusi Intervensi MarCom&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;aktivitas di luar sistem&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="lane3">
+          <mxGeometry x="50" y="1490" width="180" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p_timer" value="⏱" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;strokeWidth=2;fontSize=16;" vertex="1" parent="lane3">
+          <mxGeometry x="118" y="1600" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="p_timer_lbl" value="jeda periode monitoring" style="text;html=1;align=center;verticalAlign=middle;fontSize=9;fontColor=#666666;" vertex="1" parent="lane3">
+          <mxGeometry x="40" y="1646" width="200" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p_collect" value="9. Kumpulkan Data Monitoring Lapangan" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="lane3">
+          <mxGeometry x="50" y="1690" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ================= LANE 4 : ADMIN / KB ================= -->
+        <mxCell id="ds_rules" value="Knowledge Base&lt;br&gt;&lt;b&gt;rules_v1.yaml&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;versioned: backbone mapping, explicit rules, katalog intervensi&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f5f5f5;strokeColor=#9673a6;strokeWidth=2;fontSize=10;" vertex="1" parent="lane4">
+          <mxGeometry x="75" y="685" width="150" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a_review" value="12. Review Learning Loop &amp;amp;&lt;br&gt;Evaluasi Efektivitas Rules" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="lane4">
+          <mxGeometry x="65" y="2025" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a_gw3" value="Perlu revisi rules?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9;" vertex="1" parent="lane4">
+          <mxGeometry x="110" y="2130" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_publish" value="13. Susun &amp;amp; Publikasikan Rules Versi Baru&lt;br&gt;&lt;font style=&quot;font-size:9px;color:#666666;&quot;&gt;keputusan manusia — rule_version dinaikkan&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;strokeWidth=2;fontSize=11;" vertex="1" parent="lane4">
+          <mxGeometry x="50" y="2240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_end" value="Selesai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=3;verticalLabelPosition=bottom;verticalAlign=top;fontSize=11;" vertex="1" parent="lane4">
+          <mxGeometry x="130" y="2360" width="40" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ================= ALUR UTAMA ================= -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="u_start" target="u_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="u_login" target="u_wizard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="u_wizard" target="d_validasi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="d_validasi" target="d_gw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;fontSize=10;" edge="1" parent="1" source="d_gw1" target="d_diagnosis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="tidak — perbaiki input&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;(HTTP 422)&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b85450;fontSize=10;fontColor=#b85450;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d_gw1" target="u_wizard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="365" y="570" />
+              <mxPoint x="365" y="357" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="d_diagnosis" target="d_engine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="baca rules aktif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673a6;strokeWidth=2;fontSize=10;fontColor=#9673a6;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ds_rules" target="d_engine">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="d_engine" target="d_select">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="d_select" target="d_output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="d_output" target="d_save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=8;strokeColor=#666666;" edge="1" parent="1" source="d_save" target="ds_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endSize=8;strokeColor=#666666;" edge="1" parent="1" source="d_save" target="ds_audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d_save" target="u_review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="u_review" target="u_gw2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;fontSize=10;" edge="1" parent="1" source="u_gw2" target="u_export">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="tidak — diagnosis ulang" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#b85450;fontSize=10;fontColor=#b85450;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="u_gw2" target="u_wizard">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="70" y="1390" />
+              <mxPoint x="70" y="357" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="u_export" target="p_exec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="p_exec" target="p_timer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="p_timer" target="p_collect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_collect" target="u_feedback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="u_feedback" target="d_learn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="d_learn" target="a_review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="a_review" target="a_gw3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;fontSize=10;" edge="1" parent="1" source="a_gw3" target="a_publish">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="tidak — rules tetap" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;fontSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_gw3" target="a_end">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="2210" />
+              <mxPoint x="1190" y="2450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#333333;" edge="1" parent="1" source="a_publish" target="a_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="versi rules baru aktif&lt;br&gt;&lt;font style=&quot;font-size:8px&quot;&gt;(learning loop tertutup)&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#9673a6;strokeWidth=2;dashed=1;fontSize=10;fontColor=#9673a6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_publish" target="ds_rules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1215" y="2350" />
+              <mxPoint x="1215" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ================= CATATAN ================= -->
+        <mxCell id="note1" value="&lt;b&gt;Catatan penting&lt;/b&gt;&lt;br&gt;Feedback lapangan &lt;u&gt;tidak otomatis&lt;/u&gt; menjadi rule.&lt;br&gt;Sistem hanya menyimpan &amp;amp; mengagregasi skor;&lt;br&gt;perubahan rules_v1.yaml adalah keputusan&lt;br&gt;admin/analis pada langkah 12-13." style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="2140" width="230" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="&lt;b&gt;Legenda&lt;/b&gt;&lt;br&gt;⬭ event mulai / selesai&lt;br&gt;▭ aktivitas&lt;br&gt;◇ gateway (keputusan)&lt;br&gt;⛁ data store&lt;br&gt;— — asosiasi data&lt;br&gt;&lt;font color=&quot;#b85450&quot;&gt;— alur balik (rework)&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#9673a6&quot;&gt;— jalur knowledge base&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#999999;fontSize=10;align=left;spacingLeft=6;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="80" width="200" height="150" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
